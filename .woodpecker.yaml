@@ -1,0 +1,17 @@
+when:
+  - event: push
+    branch: main
+  - event: pull_request
+
+labels:
+  ci_os: linux
+
+steps:
+  - name: magic-compose
+    image: oven/bun:1.4.5-debian@sha256:3dddea58e1f8f2240eca906b023fedb944f9a8352515a35309fd0c879fe00aaa
+    directory: plugins/magic-compose
+    commands:
+      - bun install --ignore-scripts --no-save
+      - bun run typecheck
+      - bun run test
+      - bunx --bun --package bb-app@0.48.1 bb plugin build
